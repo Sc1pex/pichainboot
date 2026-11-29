@@ -29,4 +29,6 @@ SECTIONS {
         *(.eh_frame*)
         *(.eh_frame_hdr*)
     }
+
+    ASSERT(SIZEOF(.got) == 0, ".got should be empty: check extern symbol visibility")
 }

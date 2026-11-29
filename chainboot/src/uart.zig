@@ -157,7 +157,7 @@ pub fn read() u8 {
     mmio.writeBarrier();
     defer mmio.readBarrier();
 
-    // Wait until receive FIFO is empty
+    // Wait until receive FIFO is not empty
     while (uart0.fr.read().rxfe != 0) {}
 
     return uart0.dr.read().data;

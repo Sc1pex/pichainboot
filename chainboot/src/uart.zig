@@ -131,14 +131,26 @@ pub fn configure() void {
     });
 }
 
-pub fn write(byte: u8) void {
-    mmio.writeBarrier();
-    defer mmio.readBarrier();
-
+fn write(byte: u8) void {
     // Wait until transmit FIFO is not full
     while (uart0.fr.read().txff != 0) {}
 
     uart0.dr.write(.{ .data = byte });
+}
+
+pub fn write_byte(byte: u8) void {
+    mmio.writeBarrier();
+    write(byte);
+    mmio.readBarrier();
+}
+
+pub fn write_slice(slice: []const u8) void {
+    mmio.writeBarrier();
+    defer mmio.readBarrier();
+
+    for (slice) |byte| {
+        write(byte);
+    }
 }
 
 pub fn read() u8 {

@@ -9,22 +9,14 @@ pub fn kernel_main() void {
     gpio.configureUART0();
     uart.configure();
 
-    uart.write('H');
-    uart.write('e');
-    uart.write('l');
-    uart.write('l');
-    uart.write('o');
-    uart.write(' ');
-    uart.write('w');
-    uart.write('o');
-    uart.write('r');
-    uart.write('l');
-    uart.write('d');
-    uart.write('!');
-    uart.write('\n');
+    uart.write_slice("Hello, world!\r\n");
 
     while (true) {
         const char = uart.read();
-        uart.write(char);
+        uart.write_byte(char);
+
+        if (char == '\r') {
+            uart.write_byte('\n');
+        }
     }
 }

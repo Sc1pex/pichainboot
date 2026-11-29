@@ -20,6 +20,9 @@ pub fn build(b: *std.Build) void {
     exe.root_module.addAssemblyFile(b.path("src/boot/boot.S"));
     exe.setLinkerScript(b.path("src/boot/link.ld"));
 
+    const zregs = b.dependency("zregs", .{ .target = target });
+    exe.root_module.addImport("zregs", zregs.module("zregs"));
+
     b.installArtifact(exe);
 
     const kernel_img = exe.addObjCopy(.{

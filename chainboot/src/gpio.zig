@@ -1,5 +1,5 @@
 const mmio = @import("mmio.zig");
-const mr = @import("mmio-reg.zig");
+const zr = @import("zregs");
 
 pub const PinFunction = enum(u3) {
     input = 0b000,
@@ -19,28 +19,28 @@ pub const PinPull = enum(u2) {
     reserved = 0b11,
 };
 
-const GPFSEL1 = mr.Register(32, struct {
-    fsel10_13: mr.Field(0, 12, .RW),
-    fsel14: mr.FieldWithValues(12, 3, .RW, PinFunction),
-    fsel15: mr.FieldWithValues(15, 3, .RW, PinFunction),
-    fsel16: mr.FieldWithValues(18, 3, .RW, PinFunction),
-    fsel17: mr.FieldWithValues(21, 3, .RW, PinFunction),
-    fsel18_19: mr.Field(24, 6, .RW),
+const GPFSEL1 = zr.Register(32, struct {
+    fsel10_13: zr.Field(0, 12, .RW),
+    fsel14: zr.FieldWithValues(12, 3, .RW, PinFunction),
+    fsel15: zr.FieldWithValues(15, 3, .RW, PinFunction),
+    fsel16: zr.FieldWithValues(18, 3, .RW, PinFunction),
+    fsel17: zr.FieldWithValues(21, 3, .RW, PinFunction),
+    fsel18_19: zr.Field(24, 6, .RW),
 });
 
-const PUP_PDN_CNTRL_REG0 = mr.Register(32, struct {
-    pull0_13: mr.Field(0, 28, .RW),
-    pull14: mr.FieldWithValues(28, 2, .RW, PinPull),
-    pull15: mr.FieldWithValues(30, 2, .RW, PinPull),
+const PUP_PDN_CNTRL_REG0 = zr.Register(32, struct {
+    pull0_13: zr.Field(0, 28, .RW),
+    pull14: zr.FieldWithValues(28, 2, .RW, PinPull),
+    pull15: zr.FieldWithValues(30, 2, .RW, PinPull),
 });
 
-const PUP_PDN_CNTRL_REG1 = mr.Register(32, struct {
-    pull16: mr.FieldWithValues(0, 2, .RW, PinPull),
-    pull17: mr.FieldWithValues(2, 2, .RW, PinPull),
-    pull18_31: mr.Field(4, 28, .RW),
+const PUP_PDN_CNTRL_REG1 = zr.Register(32, struct {
+    pull16: zr.FieldWithValues(0, 2, .RW, PinPull),
+    pull17: zr.FieldWithValues(2, 2, .RW, PinPull),
+    pull18_31: zr.Field(4, 28, .RW),
 });
 
-const GPIORegs = mr.RegisterMap(&.{
+const GPIORegs = zr.RegisterMap(&.{
     .{ "gpfsel1", 0x04, GPFSEL1 },
     .{ "pup_pdn_cntrl_reg0", 0xE4, PUP_PDN_CNTRL_REG0 },
     .{ "pup_pdn_cntrl_reg1", 0xE8, PUP_PDN_CNTRL_REG1 },

@@ -1,74 +1,74 @@
 const mmio = @import("mmio.zig");
-const mr = @import("mmio-reg.zig");
+const zr = @import("zregs");
 
-const DR = mr.Register(32, struct {
-    data: mr.Field(0, 8, .RW),
-    fe: mr.Field(8, 1, .RO),
-    pe: mr.Field(9, 1, .RO),
-    be: mr.Field(10, 1, .RO),
-    oe: mr.Field(11, 1, .RO),
+const DR = zr.Register(32, struct {
+    data: zr.Field(0, 8, .RW),
+    fe: zr.Field(8, 1, .RO),
+    pe: zr.Field(9, 1, .RO),
+    be: zr.Field(10, 1, .RO),
+    oe: zr.Field(11, 1, .RO),
 });
 
-const FR = mr.Register(32, struct {
-    cts: mr.Field(0, 1, .RO),
-    dsr: mr.Field(1, 1, .RO),
-    dcd: mr.Field(2, 1, .RO),
-    busy: mr.Field(3, 1, .RO),
-    rxfe: mr.Field(4, 1, .RO),
-    txff: mr.Field(5, 1, .RO),
-    rxff: mr.Field(6, 1, .RO),
-    txfe: mr.Field(7, 1, .RO),
+const FR = zr.Register(32, struct {
+    cts: zr.Field(0, 1, .RO),
+    dsr: zr.Field(1, 1, .RO),
+    dcd: zr.Field(2, 1, .RO),
+    busy: zr.Field(3, 1, .RO),
+    rxfe: zr.Field(4, 1, .RO),
+    txff: zr.Field(5, 1, .RO),
+    rxff: zr.Field(6, 1, .RO),
+    txfe: zr.Field(7, 1, .RO),
 });
 
-const IBRD = mr.Register(32, struct {
-    divint: mr.Field(0, 16, .RW),
+const IBRD = zr.Register(32, struct {
+    divint: zr.Field(0, 16, .RW),
 });
 
-const FBRD = mr.Register(32, struct {
-    divfrac: mr.Field(0, 6, .RW),
+const FBRD = zr.Register(32, struct {
+    divfrac: zr.Field(0, 6, .RW),
 });
 
-const LCRH = mr.Register(32, struct {
-    brk: mr.Field(0, 1, .RW),
-    pen: mr.Field(1, 1, .RW),
-    eps: mr.Field(2, 1, .RW),
-    stp2: mr.Field(3, 1, .RW),
-    fen: mr.Field(4, 1, .RW),
-    wlen: mr.FieldWithValues(5, 2, .RW, enum(u2) {
+const LCRH = zr.Register(32, struct {
+    brk: zr.Field(0, 1, .RW),
+    pen: zr.Field(1, 1, .RW),
+    eps: zr.Field(2, 1, .RW),
+    stp2: zr.Field(3, 1, .RW),
+    fen: zr.Field(4, 1, .RW),
+    wlen: zr.FieldWithValues(5, 2, .RW, enum(u2) {
         bits5 = 0b00,
         bits6 = 0b01,
         bits7 = 0b10,
         bits8 = 0b11,
     }),
-    sps: mr.Field(7, 1, .RW),
+    sps: zr.Field(7, 1, .RW),
 });
 
-const CR = mr.Register(32, struct {
-    uarten: mr.Field(0, 1, .RW),
-    lbe: mr.Field(7, 1, .RW),
-    txe: mr.Field(8, 1, .RW),
-    rxe: mr.Field(9, 1, .RW),
-    rts: mr.Field(11, 1, .RW),
-    rtsen: mr.Field(14, 1, .RW),
-    ctsen: mr.Field(15, 1, .RW),
+const CR = zr.Register(32, struct {
+    uarten: zr.Field(0, 1, .RW),
+    lbe: zr.Field(7, 1, .RW),
+    txe: zr.Field(8, 1, .RW),
+    rxe: zr.Field(9, 1, .RW),
+    rts: zr.Field(11, 1, .RW),
+    rtsen: zr.Field(14, 1, .RW),
+    ctsen: zr.Field(15, 1, .RW),
 });
 
-const ICR = mr.Register(32, struct {
+const ICR = zr.Register(32, struct {
     // all fields are write 1 to clear
-    rimic: mr.Field(0, 1, .WO),
-    ctsmic: mr.Field(1, 1, .WO),
-    dcdmic: mr.Field(2, 1, .WO),
-    dsrmic: mr.Field(3, 1, .WO),
-    rxic: mr.Field(4, 1, .WO),
-    txic: mr.Field(5, 1, .WO),
-    rtic: mr.Field(6, 1, .WO),
-    feic: mr.Field(7, 1, .WO),
-    peic: mr.Field(8, 1, .WO),
-    beic: mr.Field(9, 1, .WO),
-    oeic: mr.Field(10, 1, .WO),
+    rimic: zr.Field(0, 1, .WO),
+    ctsmic: zr.Field(1, 1, .WO),
+    dcdmic: zr.Field(2, 1, .WO),
+    dsrmic: zr.Field(3, 1, .WO),
+    rxic: zr.Field(4, 1, .WO),
+    txic: zr.Field(5, 1, .WO),
+    rtic: zr.Field(6, 1, .WO),
+    feic: zr.Field(7, 1, .WO),
+    peic: zr.Field(8, 1, .WO),
+    beic: zr.Field(9, 1, .WO),
+    oeic: zr.Field(10, 1, .WO),
 });
 
-const Uart0 = mr.RegisterMap(&.{
+const Uart0 = zr.RegisterMap(&.{
     .{ "dr", 0x00, DR },
     .{ "fr", 0x18, FR },
     .{ "ibrd", 0x24, IBRD },
